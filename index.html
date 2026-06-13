@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafkas Apartmanı Dönüşüm Portalı</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Animations -->
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-6 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center space-x-3">
+                <i data-lucide="building-2" class="h-8 w-8 text-blue-400"></i>
+                <div>
+                    <h1 class="text-2xl font-bold">Kafkas Apartmanı Dönüşüm Portalı</h1>
+                    <p class="text-slate-400 text-sm">Kadıköy 1119 Ada 278 Parsel - Teklif Karşılaştırma Ekranı</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-10 shadow-sm overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-6 min-w-max">
+                <button data-tab="overview" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm transition-colors border-transparent text-slate-500 hover:text-slate-700">
+                    Genel Bakış
+                </button>
+                <button data-tab="comparison" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm transition-colors border-transparent text-slate-500 hover:text-slate-700">
+                    Detaylı Karşılaştırma
+                </button>
+                <button data-tab="daire3" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center border-transparent text-slate-500 hover:text-slate-700">
+                    Daire 3 (Yeni 2) Analizi
+                </button>
+                <button data-tab="legal" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm transition-colors flex items-center border-transparent text-slate-500 hover:text-slate-700">
+                    <i data-lucide="gavel" class="w-4 h-4 mr-1"></i> Hukuki Haklar (Şerefiye)
+                </button>
+                <button data-tab="strategy" class="tab-btn py-4 px-1 border-b-2 font-medium text-sm transition-colors border-transparent text-slate-500 hover:text-slate-700">
+                    Öneriler & Strateji
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- TAB 1: OVERVIEW -->
+        <div id="tab-overview" class="tab-content space-y-6 fade-in hidden">
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-md flex items-start space-x-3">
+                <i data-lucide="info" class="h-6 w-6 text-blue-500 flex-shrink-0 mt-0.5"></i>
+                <p class="text-sm text-blue-800">
+                    Bu panel, apartmanımıza sunulan 4 farklı teklifin bağımsız ve tarafsız analizini içerir. Amacımız, en az nakit çıkışı ile en güvenli ve en kazançlı sözleşmeyi seçmektir.
+                </p>
+            </div>
+            
+            <!-- JavaScript will render the offers here -->
+            <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+        <!-- TAB 2: COMPARISON TABLE -->
+        <div id="tab-comparison" class="tab-content fade-in hidden">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200">
+                                <th class="p-4 font-semibold text-slate-700 w-1/5">Kriterler</th>
+                                <th class="p-4 font-semibold text-slate-700 border-l border-slate-200">TEMAS Mimarlık</th>
+                                <th class="p-4 font-semibold text-slate-700 border-l border-slate-200">MTM İnşaat</th>
+                                <th class="p-4 font-semibold text-slate-700 border-l border-slate-200">Gökalp & Emeg</th>
+                                <th class="p-4 font-semibold text-purple-700 border-l border-slate-200">Demirkaya İnşaat</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-4 font-medium text-slate-800 bg-slate-50/50">Bizden İstenen Nakit</td>
+                                <td class="p-4 text-rose-600 font-bold border-l border-slate-200">~6.5 Milyon TL</td>
+                                <td class="p-4 text-rose-600 font-bold border-l border-slate-200">~15.3 Milyon TL</td>
+                                <td class="p-4 text-emerald-600 font-bold border-l border-slate-200">0 TL</td>
+                                <td class="p-4 text-emerald-600 font-bold border-l border-slate-200">0 TL</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-slate-800 bg-slate-50/50">Müteahhit Payı</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">6 Daire (~766 m²)</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">4 Daire (En değerli 3 Dubleks)</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">%45 Arsa Payı (9 Daire)</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200 font-bold text-purple-700">%40 Arsa Payı (En Düşük)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-slate-800 bg-slate-50/50">Hukuki Güvence</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">Belirsiz</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">Belirsiz</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200 font-medium">Güçlü (Ayda 30.000 TL Ceza)</td>
+                                <td class="p-4 text-slate-600 border-l border-slate-200">Sözleşme Yok</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: DAIRE 3 ANALYSIS -->
+        <div id="tab-daire3" class="tab-content fade-in hidden">
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                        <i data-lucide="scale" class="h-6 w-6 mr-3 text-indigo-500"></i>
+                        Özel Durum İncelemesi: Eski Daire 3 (Yeni Daire 2)
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-rose-50 p-5 rounded-lg border border-rose-200 shadow-sm">
+                            <h3 class="font-bold text-rose-900 mb-4 border-b border-rose-200 pb-2">MTM Teklifi (Zemin Kat)</h3>
+                            <ul class="space-y-3">
+                                <li class="flex justify-between"><span class="text-rose-700">Daire İçi Brüt:</span> <span class="font-bold text-rose-800">53.20 m²</span></li>
+                                <li class="flex justify-between"><span class="text-rose-700">Tahmini Net Alan:</span> <span class="font-medium text-rose-800">~40-42 m²</span></li>
+                                <li class="mt-4 pt-4 border-t border-rose-200 text-sm text-rose-800">
+                                    <strong>Sonuç:</strong> Para ödemiyorsunuz AMA eviniz kutu gibi küçülüyor (1+1 Stüdyo).
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-purple-50 p-5 rounded-lg border border-purple-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">DİKKAT! TERS DUBLEKS</div>
+                            <h3 class="font-bold text-purple-900 mb-4 border-b border-purple-200 pb-2">Demirkaya Teklifi (A Blok - Yeni Daire 2)</h3>
+                            <ul class="space-y-3">
+                                <li class="flex justify-between"><span class="text-purple-700">Üst Kat (Zemin - Salon/Mutfak):</span> <span class="font-semibold text-purple-800">32.95 m² Net</span></li>
+                                <li class="flex justify-between"><span class="text-purple-700">Alt Kat (1. Bodrum - Yatak Odası):</span> <span class="font-semibold text-purple-800">19.97 m² Net</span></li>
+                                <li class="flex justify-between border-t border-purple-200 pt-2"><span class="text-purple-900 font-bold">Toplam Net Alan:</span> <span class="font-bold text-purple-900">52.92 m² Net</span></li>
+                                <li class="mt-2 text-sm text-purple-800">
+                                    <strong>Avantaj:</strong> Toplam metrekare çok geniş, %60 pay sayesinde alan kaybı yok. <br/>
+                                    <strong>Dezavantaj:</strong> Yatak odası 1. Bodrum katta (toprağa gömülü). Rutubet ve ışıksızlık riski taşıyor.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: LEGAL & SEREFIYE -->
+        <div id="tab-legal" class="tab-content fade-in hidden">
+            <div class="space-y-6">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-indigo-200">
+                    <h2 class="text-2xl font-bold text-indigo-900 mb-6 flex items-center">
+                        <i data-lucide="gavel" class="h-8 w-8 mr-3 text-indigo-600"></i>
+                        Hukuki Haklar ve Şerefiye Kavramı
+                    </h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-indigo-50 p-5 rounded-lg border border-indigo-100">
+                            <h3 class="text-lg font-bold text-indigo-800 mb-2">1. Çoğunluk Kararı (%50+1) Her Şeyi Yapabilir Mi?</h3>
+                            <p class="text-indigo-900 leading-relaxed">
+                                <strong>HAYIR.</strong> 6306 sayılı kanun kapsamında karar almak için arsa payı çoğunluğu yeterli olsa da, alınan kararlar <strong>"Adil Paylaşım"</strong> kuralına uymak zorundadır. Çoğunluk anlaştı diye bir malik kendi rızası dışında daha değersiz, ışıksız veya bodrum katta bir daireye zorlanamaz.
+                            </p>
+                        </div>
+
+                        <div class="bg-indigo-50 p-5 rounded-lg border border-indigo-100">
+                            <h3 class="text-lg font-bold text-indigo-800 mb-2">2. Şerefiye (Değerleme) Nedir?</h3>
+                            <p class="text-indigo-900 leading-relaxed">
+                                Eski binadaki dairenizin cephesi, katı ve durumu SPK lisanslı uzmanlarca değerlenir (Şerefiye tespiti). Yeni binada size verilecek dairenin de oransal olarak aynı "Şerefiyeye" (değere) sahip olması kanuni bir zorunluluktur. Normal katta oturan bir malikin yeni projede yatak odası bodruma atılamaz.
+                            </p>
+                        </div>
+
+                        <div class="bg-indigo-50 p-5 rounded-lg border border-indigo-100">
+                            <h3 class="text-lg font-bold text-indigo-800 mb-2">3. Dayatma Durumunda Ne Yapılabilir?</h3>
+                            <p class="text-indigo-900 leading-relaxed">
+                                Eğer çoğunluk haksız bir projeyi imzalarsa, Bakanlık size "Pay Satış İhtarnamesi" gönderir. Bu durumda İdare Mahkemesi'ne <strong>"Yürütmeyi Durdurma ve Satışın İptali"</strong> davası açılır. Mahkeme, bilirkişi raporuyla "Şerefiye kaybı ve adaletsiz paylaşım" olduğunu tespit ettiği an satışı durdurur ve sözleşmeyi iptal eder. 
+                            </p>
+                        </div>
+                        
+                        <div class="bg-rose-100 p-5 rounded-lg border border-rose-300">
+                            <h3 class="text-lg font-bold text-rose-900 mb-2 flex items-center">
+                                <i data-lucide="shield-alert" class="w-5 h-5 mr-2"></i> Toplantı İçin Müzakere Kozu
+                            </h3>
+                            <p class="text-rose-900 leading-relaxed">
+                                Hiçbir müteahhit veya komşu, kentsel dönüşüm projesinin mahkemelik olup yıllarca kilitlenmesini göze alamaz. Bu yasal hakkınızı masada şu şekilde kullanmalısınız: <br/><br/>
+                                <em>"Demirkaya'nın oranını kabul ediyorum ancak planda yatak odam 1. Bodrum'a atılmış (Ters Dubleks). Kanuni 'Şerefiye' hakkım gereği bu daireyi kabul edemem. Dairem zemin kata veya üstüne planlanmazsa hukuki haklarımı kullanırım ve haksız paylaşım nedeniyle proje durur. Lütfen müteahhitle görüşüp planı revize ettirin."</em>
+                            </p>
+                        </div>
+
+                        <div class="mt-8 border-t border-slate-200 pt-8">
+                            <h2 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
+                                <i data-lucide="scale" class="h-6 w-6 mr-2 text-slate-700"></i>
+                                Kentsel Dönüşüm Sürecini Durdurma Rehberi
+                            </h2>
+                            <p class="text-slate-600 mb-6">
+                                Sürece itiraz edip mahkeme yoluyla projeyi kilitleyebileceğiniz yasal durumlar ile itirazınızın geçersiz sayılıp hissenizin satılabileceği durumlar kanunla net şekilde belirlenmiştir.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- CAN STOP -->
+                                <div class="bg-emerald-50 rounded-xl p-6 border border-emerald-200 shadow-sm">
+                                    <div class="flex items-center mb-4 pb-2 border-b border-emerald-200">
+                                        <div class="bg-emerald-100 p-2 rounded-full mr-3">
+                                            <i data-lucide="check-circle" class="h-6 w-6 text-emerald-600"></i>
+                                        </div>
+                                        <h3 class="text-lg font-bold text-emerald-900">Süreci Durdurabileceğiniz Haller</h3>
+                                    </div>
+                                    <p class="text-sm text-emerald-700 mb-4 font-medium">Bu durumlarda İdare Mahkemesi yürütmeyi durdurur ve çoğunluk kararını iptal eder:</p>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-emerald-900 text-sm"><strong>Şerefiye Adaletsizliği:</strong> Size verilen yeni dairenin değeri ile eski daireniz arasında orantısız fark varsa (Örn: Zemin kattan yatak odası toprağa gömülü ters dublekse / bodruma itilmeniz).</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-emerald-900 text-sm"><strong>Eşitsiz Sözleşme Şartları:</strong> Müteahhidin veya apartman çoğunluğunun, azınlıkta kalanlara maddi olarak daha dezavantajlı bir sözleşme dayatması.</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i data-lucide="check-circle" class="h-5 w-5 text-emerald-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-emerald-900 text-sm"><strong>SPK Raporu Eksikliği:</strong> Yeni dağılımın adil olduğunun lisanslı değerleme (SPK) uzmanları tarafından resmi bir raporla kanıtlanmamış olması.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- CANNOT STOP -->
+                                <div class="bg-rose-50 rounded-xl p-6 border border-rose-200 shadow-sm">
+                                    <div class="flex items-center mb-4 pb-2 border-b border-rose-200">
+                                        <div class="bg-rose-100 p-2 rounded-full mr-3">
+                                            <i data-lucide="x-circle" class="h-6 w-6 text-rose-600"></i>
+                                        </div>
+                                        <h3 class="text-lg font-bold text-rose-900">Süreci Durduramayacağınız Haller</h3>
+                                    </div>
+                                    <p class="text-sm text-rose-700 mb-4 font-medium">Bu durumlarda itirazınız reddedilir ve hisseniz Bakanlıkça satılabilir:</p>
+                                    <ul class="space-y-4">
+                                        <li class="flex items-start">
+                                            <i data-lucide="x-circle" class="h-5 w-5 text-rose-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-rose-900 text-sm"><strong>Riskli Yapının Yıkımı:</strong> "Riskli Yapı" kararı kesinleştikten sonra itiraz ederek binanın yıkımını engelleyemezsiniz. İtirazınız sadece yeni projenin dağılımına yapılabilir.</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i data-lucide="x-circle" class="h-5 w-5 text-rose-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-rose-900 text-sm"><strong>Keyfi İtirazlar:</strong> SPK raporuna göre şerefiye kaybınız olmamasına rağmen "Müteahhidi sevmedim" veya "Sözleşmedeki fayans rengini beğenmedim" gibi kişisel itirazlar.</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i data-lucide="x-circle" class="h-5 w-5 text-rose-500 mr-2 flex-shrink-0 mt-0.5"></i>
+                                            <span class="text-rose-900 text-sm"><strong>Haksız Menfaat Talebi:</strong> Kendi yasal arsa payınızdan daha büyük bir metrekare, haksız bir ek nakit veya yasal hakkınız olmayan bir daire cephesini inatla talep etmeniz.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 5: STRATEGY -->
+        <div id="tab-strategy" class="tab-content fade-in hidden">
+            <div class="space-y-6">
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6">Yol Haritası ve Öneriler</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-full bg-blue-100 text-blue-600 font-bold">1</div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-slate-800">Karma Modelleri (TEMAS & MTM) Reddedin</h3>
+                                <p class="mt-2 text-slate-600 leading-relaxed">
+                                    Eğer bir müteahhit "Yarısı Bizden" kampanyasını kullanarak hem devletten/sizden milyonlarca lira yapım bedeli alıp hem de arsadan pay (daire) talep ediyorsa, bu adil bir ticaret değildir.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-full bg-blue-100 text-blue-600 font-bold">2</div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-slate-800">Demirkaya'nın %60 Oranını Baz Alın</h3>
+                                <p class="mt-2 text-slate-600 leading-relaxed">
+                                    Demirkaya'nın sunduğu <strong>%60 Arsa Sahibi Payı</strong> masadaki en karlı orandır. Ancak hukuki güvencesi (sözleşmesi) yoktur ve bazı daireleri (Örn: Eski 3 No'lu daire) Ters Dubleks'e zorlamıştır.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-full bg-amber-100 text-amber-600 font-bold">3</div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-semibold text-slate-800">Sözleşmeyi Birleştirme Taktikleri</h3>
+                                <div class="mt-3 bg-slate-50 p-4 rounded border border-slate-200">
+                                    <ul class="space-y-3">
+                                        <li class="flex items-start">
+                                            <i data-lucide="shield-alert" class="h-5 w-5 text-indigo-500 mr-2 flex-shrink-0"></i>
+                                            <span><strong>Müteahhitlerle Pazarlık:</strong> Gökalp'e "Demirkaya %60 veriyor, siz de oranı artırın" denmeli. Demirkaya'ya ise "Oranınız iyi ama Gökalp gibi aylık 30.000 TL gecikme cezası ve kira yardımı içeren sözleşme imzalamalısınız" denmelidir.</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <i data-lucide="shield-alert" class="h-5 w-5 text-rose-500 mr-2 flex-shrink-0"></i>
+                                            <span><strong>Ters Dubleks İtirazı:</strong> Şerefiye (Adil Paylaşım) hakkınızı kullanarak Demirkaya'daki ters dubleks (yatak odası bodrumda) planının revize edilmesini şart koşmalısınız. Aksi halde yasal haklarınızı kullanarak tüm süreci durdurma gücünüz var.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // Data for Tab 1 (Genel Bakış)
+        const offers = [
+            {
+                id: 'temas',
+                name: 'TEMAS Mimarlık',
+                type: 'Karma Model (Daire + Nakit)',
+                cashOut: '~6.5 Milyon TL',
+                builderShare: '6 Adet Daire (~766 m²)',
+                color: 'border-orange-500',
+                existingClauses: ['Sözleşme taslağı sunulmamıştır.'],
+                missingClauses: [
+                    'Kira Yardımı', 
+                    'Kademeli Tapu Devri', 
+                    'Şerefiye Güvencesi', 
+                    'Devir Yasağı', 
+                    'Muadil Malzeme Kısıtlaması', 
+                    'Gizli Harç Maliyetleri İptali'
+                ]
+            },
+            {
+                id: 'mtm',
+                name: 'MTM İnşaat',
+                type: 'Karma Model (Daire + Nakit)',
+                cashOut: '~15.3 Milyon TL',
+                builderShare: '4 Adet Daire (3 Çatı Dubleks)',
+                color: 'border-red-500',
+                existingClauses: ['Sözleşme taslağı sunulmamıştır.'],
+                missingClauses: [
+                    'Kira Yardımı', 
+                    'Kademeli Tapu Devri', 
+                    'Şerefiye Güvencesi', 
+                    'Devir Yasağı', 
+                    'Muadil Malzeme Kısıtlaması', 
+                    'Gizli Harç Maliyetleri İptali'
+                ]
+            },
+            {
+                id: 'gokalp',
+                name: 'Gökalp & Emeg',
+                type: 'Tam Kat Karşılığı',
+                cashOut: '0 TL',
+                builderShare: '%45 Arsa Payı (9 Daire)',
+                color: 'border-emerald-500',
+                existingClauses: [
+                    'Madde 16.1: Gecikmede Aylık 30.000 TL Ceza', 
+                    'Madde 10: Tüm Masraf ve Harçların (Gerçek 0 TL) Firmaya Ait Olması', 
+                    'Madde 13: Sözleşmeyi Başkasına Devir Yasağı',
+                    'Madde 8.2: 18 Ay Net Teslim Süresi ve İskan Şartı'
+                ],
+                missingClauses: [
+                    'İnşaat Süresince Aylık Kira Yardımı',
+                    'Madde 1: Kademeli Tapu Devri (Tapunun peşin devri ima edilmiş)',
+                    'Madde 2: Muadil Malzeme İçin Oybirliği Şartı (Sözleşmede esnek bırakılmış)',
+                    'Madde 4: Şerefiye Güvencesi (Daire katını değiştirmeme garantisi net değil)'
+                ]
+            },
+            {
+                id: 'demirkaya',
+                name: 'Demirkaya İnşaat',
+                type: 'Tam Kat Karşılığı',
+                cashOut: '0 TL',
+                builderShare: '%40 Arsa Payı (~608 m²)',
+                color: 'border-purple-500',
+                existingClauses: ['Sadece mimari etüt sunulmuştur, hukuki sözleşme metni yoktur.'],
+                missingClauses: [
+                    'Madde 4: Şerefiye Güvencesi (Sizi bodruma itmelerini engellemek için şart)',
+                    'Kira Yardımı (Tahliyeden itibaren aylık kira)',
+                    'Kademeli Tapu Devri',
+                    'Devir Yasağı',
+                    'Tüm Diğer Koruyucu Hukuki Maddeler'
+                ]
+            }
+        ];
+
+        // Render functions
+        function renderOffers() {
+            const grid = document.getElementById('offers-grid');
+            grid.innerHTML = offers.map(offer => `
+                <div class="bg-white rounded-xl shadow-sm border-t-4 ${offer.color} p-5 flex flex-col h-full">
+                    <h3 class="text-lg font-bold text-slate-800 mb-1">${offer.name}</h3>
+                    <span class="inline-block bg-slate-100 text-slate-600 text-xs font-semibold px-2 py-1 rounded mb-4 w-max">
+                        ${offer.type}
+                    </span>
+                    
+                    <div class="space-y-4 flex-grow">
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Bizden Çıkacak Nakit</p>
+                            <p class="text-lg font-bold text-slate-800 flex items-center">
+                                <i data-lucide="wallet" class="h-4 w-4 mr-1 text-slate-400"></i> ${offer.cashOut}
+                            </p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold">Müteahhit Payı</p>
+                            <p class="text-sm font-medium text-slate-700">${offer.builderShare}</p>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-4">
+                            <div>
+                                <p class="text-xs text-emerald-600 uppercase tracking-wider font-bold mb-2 flex items-center">
+                                    <i data-lucide="check-circle" class="h-3.5 w-3.5 mr-1"></i> Var Olan Sözleşme Maddeleri
+                                </p>
+                                <ul class="space-y-2">
+                                    ${offer.existingClauses.map(clause => `
+                                        <li class="text-xs text-slate-600 flex items-start">
+                                            <span class="mr-1.5 mt-0.5 text-emerald-500 flex-shrink-0">
+                                                <i data-lucide="check-circle" class="h-3 w-3"></i>
+                                            </span>
+                                            <span class="leading-tight">${clause}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-50 border-dashed">
+                                <p class="text-xs text-rose-500 uppercase tracking-wider font-bold mb-2 flex items-center">
+                                    <i data-lucide="alert-triangle" class="h-3.5 w-3.5 mr-1"></i> Eksik veya Sorunlu Maddeler
+                                </p>
+                                <ul class="space-y-2">
+                                    ${offer.missingClauses.map(clause => `
+                                        <li class="text-xs text-slate-600 flex items-start">
+                                            <span class="mr-1.5 mt-0.5 text-rose-400 flex-shrink-0">
+                                                <i data-lucide="x-circle" class="h-3 w-3"></i>
+                                            </span>
+                                            <span class="leading-tight">${clause}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Show targeted tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            
+            // Reset all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-blue-500', 'text-blue-600', 'border-indigo-500', 'text-indigo-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            
+            // Highlight active button
+            const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                if (tabId === 'legal') {
+                    activeBtn.classList.remove('border-transparent', 'text-slate-500');
+                    activeBtn.classList.add('border-indigo-500', 'text-indigo-600');
+                } else {
+                    activeBtn.classList.remove('border-transparent', 'text-slate-500');
+                    activeBtn.classList.add('border-blue-500', 'text-blue-600');
+                }
+            }
+        }
+
+        // Initialize App on DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOffers();
+            
+            // Initialize Lucide Icons after the DOM has been populated
+            lucide.createIcons();
+            
+            // Add click listeners to tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const tabId = e.currentTarget.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // Set initial tab
+            switchTab('overview');
+        });
+    </script>
+</body>
+</html>
